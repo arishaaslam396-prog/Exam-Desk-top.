@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ExamDesk – Online exams, bina kaghazi karwai ke</title>
+<meta name="description" content="ExamDesk schools, colleges aur universities ke liye online exam management system hy. Exam banayein, timer lagayein, auto-submit karein aur foran result len.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fc;--surface:#fff;--ink:#1b1f3b;--muted:#59607f;--line:#dcdff0;--brand:#3a3fd1;--brand-ink:#fff;--mark:#ffe14d;--mark-ink:#1b1f3b;--good:#13875f;--bad:#cc3b32;--goodbg:#e2f5ec;--badbg:#fbe6e4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10122a;--surface:#191c3a;--ink:#eceefb;--muted:#a3a9cc;--line:#2c3060;--brand:#8e92ff;--brand-ink:#10122a;--good:#4fd6a2;--bad:#ff8a80;--goodbg:#143a2e;--badbg:#44201f}}
+:root[data-theme="dark"]{--bg:#10122a;--surface:#191c3a;--ink:#eceefb;--muted:#a3a9cc;--line:#2c3060;--brand:#8e92ff;--brand-ink:#10122a;--good:#4fd6a2;--bad:#ff8a80;--goodbg:#143a2e;--badbg:#44201f}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;font-size:1.0625rem}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none;letter-spacing:-.02em}
+.logo span{background:var(--mark);color:var(--mark-ink);padding:0 6px;border-radius:4px;margin-left:2px}
+nav .links{display:flex;gap:20px;align-items:center}
+nav .links a{text-decoration:none;color:var(--muted);font-weight:600}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink)!important;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:40px 0 64px}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0 0 18px}
+h1 mark{background:var(--mark);color:var(--mark-ink);padding:0 .12em;border-radius:6px}
+.lead{color:var(--muted);font-size:1.15rem;max-width:34em;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 40px rgba(40,44,120,.12)}
+.demo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:600}
+.timer{font-variant-numeric:tabular-nums;background:var(--mark);color:var(--mark-ink);padding:4px 12px;border-radius:999px;font-weight:800}
+.timer.low{background:var(--bad);color:#fff}
+.q{margin:0 0 16px;border:0;padding:0}
+.q legend{font-weight:600;margin-bottom:8px;padding:0}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
+.opt:hover{border-color:var(--brand)}
+.opt input{accent-color:var(--brand);margin:0}
+.opt.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+#qs{max-height:430px;overflow-y:auto;padding-right:4px}
+.score{font-size:1.4rem;font-weight:800;margin:0 0 12px}
+.note{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+section{padding:56px 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+.sub{color:var(--muted);max-width:36em;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.feat{border-top:3px solid var(--brand);padding-top:12px}
+.feat h3{margin:0 0 6px;font-size:1.15rem}
+.feat p{margin:0;color:var(--muted)}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.who span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 18px;font-weight:600}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800;margin-bottom:8px}
+.steps b{display:block;margin-bottom:4px}
+.steps p{margin:0;color:var(--muted)}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.road div{border:1px dashed var(--muted);border-radius:12px;padding:16px}
+.road b{display:block}
+.road small{color:var(--muted)}
+.final{text-align:center;padding:72px 0}
+form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+input[type=email]{flex:1 1 240px;max-width:340px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.95rem}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:16px}nav .links a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#top">Exam<span>Desk</span></a>
+  <div class="links"><a href="#features">Khasusiyat</a><a href="#how">Kaise kaam karta hy</a><a href="#soon">Jald aa raha hy</a><a class="btn" href="#start">Pehle access len</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1>Exams online len. <mark>Kaghazi karwai chhorein.</mark></h1>
+    <p class="lead">ExamDesk schools, colleges aur universities ko exam banane, khud ba khud time lagane aur students ko khatam hotay hi result dene mein madad karta hy.</p>
+    <div class="cta"><a class="btn" href="#start">Pehle access len</a><a class="btn ghost" href="#features">Khasusiyat dekhein</a></div>
+  </div>
+
+  <div class="demo" aria-label="Try a sample exam">
+    <div class="demo-top"><span>Namuna quiz (10 sawal)</span><span class="timer" id="timer" role="timer">0:45</span></div>
+    <div id="qs"></div>
+    <div id="act"><button class="btn" id="submit" type="button">Jawab jama karein</button></div>
+    <p class="note" id="note">Aazma kar dekhein: timer chal raha hy. Zero hotay hi aap ke jawab khud jama ho jayenge.</p>
+  </div>
+</header>
+</div>
+
+<section class="band" id="features"><div class="wrap">
+  <h2>Exam ki har zaroorat, ek hi jagah</h2>
+  <p class="sub">Exam ek baar bana lein. Timing, submission aur marking ExamDesk sambhal leta hy.</p>
+  <div class="grid">
+    <div class="feat"><h3>Online exam banayein</h3><p>Chand minute mein poora exam banayein aur sahi class ya group ke saath share karein.</p></div>
+    <div class="feat"><h3>Sawal ki kai qismein</h3><p>MCQ, true/false, short answer aur bohat kuch, sab ek hi exam mein.</p></div>
+    <div class="feat"><h3>Automatic timer</h3><p>Har student ko saaf countdown milta hy, is liye exam waqt par shuru aur khatam hota hy.</p></div>
+    <div class="feat"><h3>Automatic submission</h3><p>Waqt khatam hotay hi jawab khud jama ho jatay hain. Kuch zaya nahi hota.</p></div>
+    <div class="feat"><h3>Foran result</h3><p>Objective sawalon ki marking khud ho jati hy. Kaghazon ke dher check nahi karne parte.</p></div>
+    <div class="feat"><h3>Jawabat ka review</h3><p>Students dekh sakte hain kya sahi tha, kya ghalat tha, aur durust jawab kya hy.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Exam se jurray har shakhs ke liye</h2>
+  <p class="sub">Chahe aap idara chalate hon ya sirf ek paper dete hon, ExamDesk exam asaan bana deta hy.</p>
+  <div class="who"><span>Schools</span><span>Colleges</span><span>Universities</span><span>Asatiza</span><span>Talaba</span></div>
+  <div class="grid" style="margin-top:28px">
+    <div class="feat"><h3>Kam kaghaz</h3><p>Kam papers print hon aur copies par kharcha kam ho.</p></div>
+    <div class="feat"><h3>Zyada waqt</h3><p>Ghanton ki manual checking seconds mein ho jati hy.</p></div>
+    <div class="feat"><h3>Sambhalna asaan</h3><p>Schedule, timer aur results ek hi system mein.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>Ye kaise kaam karta hy</h2>
+  <p class="sub">Khali page se result tak, teen qadam mein.</p>
+  <ol class="steps">
+    <li><b>Exam banayein</b><p>Sawal dalein, time limit lagayein aur chunein ke kaun de sakta hy.</p></li>
+    <li><b>Students exam dein</b><p>Timer ulta chalta hy aur zero par jawab khud jama ho jatay hain.</p></li>
+    <li><b>Result dekhein</b><p>Score foran nazar aata hy, har student ke liye jawabat ke review ke saath.</p></li>
+  </ol>
+</div></section>
+
+<section id="soon"><div class="wrap">
+  <h2>Jald aa raha hy</h2>
+  <p class="sub">Hum agla kaam in par kar rahe hain.</p>
+  <div class="road">
+    <div><b>Student aur teacher accounts</b><small>Apna login aur exam history.</small></div>
+    <div><b>Result analytics</b><small>Dekhein class ne sawal ba sawal kaisa kiya.</small></div>
+    <div><b>Download hone wali reports</b><small>Results export karke share ya file karein.</small></div>
+    <div><b>AI se sawal banana</b><small>Apne topic se seconds mein sawal tayar karein.</small></div>
+  </div>
+</div></section>
+
+<section class="band final" id="start"><div class="wrap">
+  <h2>Apne exams online karne ke liye tayar hain?</h2>
+  <p class="sub" style="margin-inline:auto">Apni email chhor dein, jab ExamDesk aap ke idare ke liye khulega hum rabta karenge.</p>
+  <form id="f"><input type="email" id="em" placeholder="you@school.edu" aria-label="Email address" required><button class="btn" type="submit">Pehle access len</button></form>
+  <p class="note" id="fnote"></p>
+</div></section>
+
+<footer><div class="wrap">© 2026 ExamDesk. Online exam management system.</div></footer>
+
+<script>
+var Q=[
+ {q:"DBMS: DBMS ka full form kya hy?",o:["Data Backup Management System","Database Management System","Digital Browser Memory System","Data Binary Mapping Software"],a:1},
+ {q:"DBMS: Database se baat karne ke liye konsi language use hoti hy?",o:["HTML","CSS","SQL","Photoshop"],a:2},
+ {q:"DBMS: Table ki ek row ko aur kya kehte hain?",o:["Column","Field","Key","Record"],a:3},
+ {q:"ML: ML ka full form kya hy?",o:["Machine Learning","Main Language","Multiple Logic","Memory Loading"],a:0},
+ {q:"ML: Machine learning model ko sikhane ke liye hum kya use karte hain?",o:["Printer","Training data","Keyboard","Monitor"],a:1},
+ {q:"ML: Spam email pehchanna kis task ki misaal hy?",o:["Drawing","Typing","Printing","Classification"],a:3},
+ {q:"GAI: In mein se konsa generative AI tool hy?",o:["ChatGPT","Calculator","Notepad","Paint"],a:0},
+ {q:"GAI: GAI ka full form kya hy?",o:["General Access Internet","Generative Artificial Intelligence","Graphic Art Image","Global Application Interface"],a:1},
+ {q:"GAI: Chatbot se jawab lene ke liye usay kya dete hain?",o:["Cable","Battery","Prompt","Sirf password"],a:2},
+ {q:"Portfolio: Portfolio website kya dikhati hy?",o:["Aap ke projects aur skills","Mausam ki khabrein","Bus ka timetable","Sirf khane ki recipes"],a:0}
+],T=300,left,iv,done;
+var $=function(i){return document.getElementById(i)};
+function fmt(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function build(){
+ done=false;left=T;
+ $("qs").innerHTML=Q.map(function(x,i){return "<fieldset class='q'><legend>"+(i+1)+". "+x.q+"</legend>"+x.o.map(function(t,j){return "<label class='opt'><input type='radio' name='q"+i+"' value='"+j+"'> "+t+"</label>"}).join("")+"</fieldset>"}).join("");
+ $("act").innerHTML="<button class='btn' id='submit' type='button'>Jawab jama karein</button>";
+ $("submit").onclick=function(){finish(false)};
+ $("note").textContent="Aazma kar dekhein: timer chal raha hy. Zero hotay hi aap ke jawab khud jama ho jayenge.";
+ $("timer").className="timer";$("timer").textContent=fmt(left);
+ $("qs").onchange=function(e){var l=e.target.closest(".opt");if(!l)return;[].forEach.call(l.parentNode.querySelectorAll(".opt"),function(o){o.classList.remove("sel")});l.classList.add("sel")};
+ clearInterval(iv);
+ iv=setInterval(function(){left--;$("timer").textContent=fmt(left);if(left<=10)$("timer").classList.add("low");if(left<=0)finish(true)},1000);
+}
+function finish(auto){
+ if(done)return;done=true;clearInterval(iv);
+ var sc=0;
+ Q.forEach(function(x,i){
+  var opts=document.querySelectorAll("input[name=q"+i+"]"),pick=-1;
+  [].forEach.call(opts,function(r,j){if(r.checked)pick=j;r.disabled=true;r.parentNode.classList.remove("sel")});
+  if(pick===x.a)sc++;
+  opts[x.a].parentNode.classList.add("right");
+  if(pick>-1&&pick!==x.a)opts[pick].parentNode.classList.add("wrong");
+ });
+ $("act").innerHTML="<p class='score'>Score: "+sc+" / "+Q.length+"</p><button class='btn' id='again' type='button'>Dobara koshish karein</button>";
+ $("again").onclick=build;
+ $("note").textContent=(auto?"Waqt khatam, is liye aap ke jawab khud jama ho gaye. ":"")+"Hara rang durust jawab hy. Laal rang ghalat chunao hy.";
+}
+$("f").onsubmit=function(e){
+ e.preventDefault();
+ // TODO: connect this form to your email service (Formspree, Google Forms, etc.)
+ $("fnote").textContent="Shukriya! Hum is email par rabta karenge: "+$("em").value+".";
+ $("f").reset();
+};
+build();
+</script>
+</body>
+</html>
